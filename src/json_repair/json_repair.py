@@ -201,8 +201,10 @@ def repair_json(
         return parsed_json, repair_log
     if return_objects:
         return parsed_json
-    # Avoid returning only a pair of quotes if it's an empty string
-    if parsed_json == "":
+    # Avoid returning only a pair of quotes if the input was truly empty.
+    # When the input was valid JSON (e.g., the literal '""'), parsed_json
+    # is the Python empty string and must be serialized back to '""'.
+    if parsed_json == "" and not is_valid_json:
         return ""
     return json.dumps(parsed_json, **json_dumps_args)
 

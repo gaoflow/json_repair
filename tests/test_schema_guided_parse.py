@@ -291,7 +291,8 @@ def test_schema_applies_to_valid_json_fast_path_outputs_and_logging():
 
 def test_schema_applies_to_valid_empty_string():
     pytest.importorskip("jsonschema")
-    assert repair_json('""', schema={"type": "string"}) == ""
+    # Valid JSON '""' (empty string literal) is preserved as '""' under schema
+    assert repair_json('""', schema={"type": "string"}) == '""'
 
 
 def test_schema_skip_json_loads_keeps_parser_path_for_scalars():

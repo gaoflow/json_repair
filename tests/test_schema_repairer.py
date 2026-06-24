@@ -496,5 +496,11 @@ def test_apply_enum_const_mismatch_raises():
         repairer.repair_value("b", {"enum": ["a"]}, "$")
 
 
-def test_repair_json_valid_empty_string_returns_empty():
-    assert repair_json('""') == ""
+def test_repair_json_valid_empty_string_returns_json_string():
+    # Valid JSON '""' (empty string literal) is preserved as '""', not reduced to ''
+    assert repair_json('""') == '""'
+
+
+def test_repair_json_empty_input_returns_empty():
+    # Truly empty (non-JSON) input still returns empty string for convenience
+    assert repair_json("") == ""
